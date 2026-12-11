@@ -92,22 +92,16 @@ PRODUCT_PACKAGES += \
 
 # Samsung Specific tools
 PRODUCT_PACKAGES += \
-	SamsungServiceMode \
-	i9300Parts
+	SamsungServiceMode
 
 # Libs
 PRODUCT_PACKAGES += \
-	libcamera \
 	libstagefrighthw \
 	com.android.future.usb.accessory
 
 # Input device calibration files
 PRODUCT_COPY_FILES += \
 	device/samsung/i9300/mxt224_ts_input.idc:system/usr/idc/mxt224_ts_input.idc
-
-# Kernel debug file
-PRODUCT_COPY_FILES += \
-	device/samsung/i9300/klogtail:system/xbin/klogtail
 
 # These are the hardware-specific features
 PRODUCT_COPY_FILES += \
@@ -136,7 +130,7 @@ PRODUCT_PROPERTY_OVERRIDES := \
 PRODUCT_PROPERTY_OVERRIDES += \
        wifi.interface=eth0 \
        wifi.supplicant_scan_interval=15 \
-       dalvik.vm.heapsize=48m
+       dalvik.vm.heapsize=128m
 
 # we have enough storage space to hold precise GC data
 PRODUCT_TAGS += dalvik.gc.type-precise
