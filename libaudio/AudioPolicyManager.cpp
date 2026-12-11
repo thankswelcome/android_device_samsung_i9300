@@ -25,7 +25,7 @@ namespace android {
 
 
 // ----------------------------------------------------------------------------
-// AudioPolicyManager for crespo platform
+// AudioPolicyManager for i9300 platform
 // Common audio policy manager code is implemented in AudioPolicyManagerBase class
 // ----------------------------------------------------------------------------
 

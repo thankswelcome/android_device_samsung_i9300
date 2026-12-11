@@ -14,11 +14,11 @@
 
 
 # This file is the device-specific product definition file for
-# crespo. It lists all the overlays, files, modules and properties
+# i9300. It lists all the overlays, files, modules and properties
 # that are specific to this hardware: i.e. those are device-specific
 # drivers, configuration files, settings, etc...
 
-# Note that crespo is not a fully open device. Some of the drivers
+# Note that i9300 is not a fully open device. Some of the drivers
 # aren't publicly available in all circumstances, which means that some
 # of the hardware capabilities aren't present in builds where those
 # drivers aren't available. Such cases are handled by having this file
@@ -38,12 +38,12 @@
 PRODUCT_COPY_FILES := \
 	frameworks/base/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml \
 
-$(call inherit-product, device/samsung/crespo/device_base.mk)
+$(call inherit-product, device/samsung/i9300/device_base.mk)
 
 # See comment at the top of this file. This is where the other
 # half of the device-specific product definition file takes care
 # of the aspects that require proprietary drivers that aren't
 # commonly available
-$(call inherit-product-if-exists, vendor/samsung/crespo/device-vendor.mk)
+$(call inherit-product-if-exists, vendor/samsung/i9300/device-vendor.mk)
 
-$(call inherit-product-if-exists, vendor/samsung/crespo/device-vendor-blobs.mk)
+$(call inherit-product-if-exists, vendor/samsung/i9300/device-vendor-blobs.mk)

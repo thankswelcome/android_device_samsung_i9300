@@ -143,7 +143,7 @@ typedef enum {
 /* Values */
 #define EXIF_DEF_MAKER          "SAMSUNG"
 #define EXIF_DEF_MODEL          "GT-I9020"
-#define EXIF_DEF_SOFTWARE       "CRESPOJH2"
+#define EXIF_DEF_SOFTWARE       "i9300JH2"
 #define EXIF_DEF_EXIF_VERSION   "0220"
 #define EXIF_DEF_USERCOMMENTS   "User comments"
 

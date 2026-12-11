@@ -29,7 +29,7 @@ BOARD_NO_32BPP := true
 BOARD_HAVE_NFC := true
 
 # Use the non-open-source parts, if they're present
--include vendor/samsung/crespo/BoardConfigVendor.mk
+-include vendor/samsung/i9300/BoardConfigVendor.mk
 
-# Use the parts that are common between all crespos
-include device/samsung/crespo/BoardConfigCommon.mk
+# Use the parts that are common between all i9300s
+include device/samsung/i9300/BoardConfigCommon.mk

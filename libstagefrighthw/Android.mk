@@ -1,4 +1,4 @@
-ifneq ($(filter crespo crespo4g,$(TARGET_DEVICE)),)
+ifneq ($(filter i9300 i93004g,$(TARGET_DEVICE)),)
 
 LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)

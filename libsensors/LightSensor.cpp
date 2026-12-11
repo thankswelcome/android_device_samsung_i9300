@@ -27,7 +27,7 @@
 
 /*****************************************************************************/
 
-/* The Crespo ADC sends 4 somewhat bogus events after enabling the sensor.
+/* The i9300 ADC sends 4 somewhat bogus events after enabling the sensor.
    This becomes a problem if the phone is turned off in bright light
    and turned back on in the dark.
    To avoid this we ignore the first 4 events received after enabling the sensor.

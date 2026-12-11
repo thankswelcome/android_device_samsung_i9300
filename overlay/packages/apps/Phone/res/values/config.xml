@@ -14,7 +14,7 @@
      limitations under the License.
 -->
 
-<!-- Crespo-specific phone app resources. -->
+<!-- i9300-specific phone app resources. -->
 <resources>
 
     <!-- Enable the onscreen touch UI for all states of the in-call UI. -->

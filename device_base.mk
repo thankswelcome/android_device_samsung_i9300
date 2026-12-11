@@ -14,11 +14,11 @@
 
 
 # This file is the device-specific product definition file for
-# crespo. It lists all the overlays, files, modules and properties
+# i9300. It lists all the overlays, files, modules and properties
 # that are specific to this hardware: i.e. those are device-specific
 # drivers, configuration files, settings, etc...
 
-# Note that crespo is not a fully open device. Some of the drivers
+# Note that i9300 is not a fully open device. Some of the drivers
 # aren't publicly available in all circumstances, which means that some
 # of the hardware capabilities aren't present in builds where those
 # drivers aren't available. Such cases are handled by having this file
@@ -39,24 +39,24 @@
 # These is the hardware-specific overlay, which points to the location
 # of hardware-specific resource overrides, typically the frameworks and
 # application settings that are stored in resourced.
-DEVICE_PACKAGE_OVERLAYS += device/samsung/crespo/overlay
+DEVICE_PACKAGE_OVERLAYS += device/samsung/i9300/overlay
 
 # These are the hardware-specific configuration files
 PRODUCT_COPY_FILES := \
-	device/samsung/crespo/vold.fstab:system/etc/vold.fstab \
-	device/samsung/crespo/egl.cfg:system/lib/egl/egl.cfg
+	device/samsung/i9300/vold.fstab:system/etc/vold.fstab \
+	device/samsung/i9300/egl.cfg:system/lib/egl/egl.cfg
 
 # Init files
 PRODUCT_COPY_FILES += \
-	device/samsung/crespo/init.herring.rc:root/init.herring.rc \
-	device/samsung/crespo/ueventd.herring.rc:root/ueventd.herring.rc
+	device/samsung/i9300/init.herring.rc:root/init.herring.rc \
+	device/samsung/i9300/ueventd.herring.rc:root/ueventd.herring.rc
 
 # Prebuilt kl keymaps
 PRODUCT_COPY_FILES += \
-	device/samsung/crespo/s3c-keypad.kl:system/usr/keylayout/s3c-keypad.kl \
-	device/samsung/crespo/cypress-touchkey.kl:system/usr/keylayout/cypress-touchkey.kl \
-	device/samsung/crespo/sec_jack.kl:system/usr/keylayout/sec_jack.kl \
-	device/samsung/crespo/herring-keypad.kl:system/usr/keylayout/herring-keypad.kl
+	device/samsung/i9300/s3c-keypad.kl:system/usr/keylayout/s3c-keypad.kl \
+	device/samsung/i9300/cypress-touchkey.kl:system/usr/keylayout/cypress-touchkey.kl \
+	device/samsung/i9300/sec_jack.kl:system/usr/keylayout/sec_jack.kl \
+	device/samsung/i9300/herring-keypad.kl:system/usr/keylayout/herring-keypad.kl
 
 # Generated kcm keymaps
 PRODUCT_PACKAGES := \
@@ -72,8 +72,8 @@ PRODUCT_CHARACTERISTICS := nosdcard
 
 # These are the OpenMAX IL configuration files
 PRODUCT_COPY_FILES += \
-	device/samsung/crespo/sec_mm/sec_omx/sec_omx_core/secomxregistry:system/etc/secomxregistry \
-	device/samsung/crespo/media_profiles.xml:system/etc/media_profiles.xml
+	device/samsung/i9300/sec_mm/sec_omx/sec_omx_core/secomxregistry:system/etc/secomxregistry \
+	device/samsung/i9300/media_profiles.xml:system/etc/media_profiles.xml
 
 
 # These are the OpenMAX IL modules
@@ -93,7 +93,7 @@ PRODUCT_PACKAGES += \
 # Samsung Specific tools
 PRODUCT_PACKAGES += \
 	SamsungServiceMode \
-	CrespoParts
+	i9300Parts
 
 # Libs
 PRODUCT_PACKAGES += \
@@ -103,11 +103,11 @@ PRODUCT_PACKAGES += \
 
 # Input device calibration files
 PRODUCT_COPY_FILES += \
-	device/samsung/crespo/mxt224_ts_input.idc:system/usr/idc/mxt224_ts_input.idc
+	device/samsung/i9300/mxt224_ts_input.idc:system/usr/idc/mxt224_ts_input.idc
 
 # Kernel debug file
 PRODUCT_COPY_FILES += \
-	device/samsung/crespo/klogtail:system/xbin/klogtail
+	device/samsung/i9300/klogtail:system/xbin/klogtail
 
 # These are the hardware-specific features
 PRODUCT_COPY_FILES += \
@@ -149,17 +149,17 @@ PRODUCT_LOCALES += hdpi
 
 
 ifeq ($(TARGET_PREBUILT_WIFI_MODULE),)
-LOCAL_WIFI_MODULE := device/samsung/crespo/bcm4329.ko
+LOCAL_WIFI_MODULE := device/samsung/i9300/bcm4329.ko
 else
 LOCAL_WIFI_MODULE := $(TARGET_PREBUILT_WIFI_MODULE)
 endif
 
 PRODUCT_COPY_FILES += \
 	$(LOCAL_WIFI_MODULE):system/modules/bcm4329.ko \
-	device/samsung/crespo/scsi_wait_scan.ko:system/modules/scsi_wait_scan.ko
+	device/samsung/i9300/scsi_wait_scan.ko:system/modules/scsi_wait_scan.ko
 
 ifeq ($(TARGET_PREBUILT_KERNEL),)
-LOCAL_KERNEL := device/samsung/crespo/kernel
+LOCAL_KERNEL := device/samsung/i9300/kernel
 else
 LOCAL_KERNEL := $(TARGET_PREBUILT_KERNEL)
 endif

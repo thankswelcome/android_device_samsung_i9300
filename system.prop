@@ -10,4 +10,4 @@ ro.sf.lcd_density=360
 ro.ril.ntmodeglobal=true
 
 # Define whether device has hspa
-ro.crespoparts.rild.hspa=1
+ro.i9300parts.rild.hspa=1
