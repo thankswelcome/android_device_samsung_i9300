@@ -1,13 +1,5 @@
 #
-# system.prop for smdkc110
+# system.prop for smdk4x12
 #
 
-rild.libpath=/vendor/lib/libsec-ril.so
-rild.libargs=-d /dev/ttyS0
 ro.sf.lcd_density=360
-
-# Define to manage ril to manage modem answere when going from 2G to 3G
-ro.ril.ntmodeglobal=true
-
-# Define whether device has hspa
-ro.i9300parts.rild.hspa=1
