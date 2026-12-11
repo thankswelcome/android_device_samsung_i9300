@@ -28,5 +28,5 @@ $(call inherit-product, device/samsung/i9300/device.mk)
 # Discard inherited values and use our own instead.
 PRODUCT_NAME := full_i9300
 PRODUCT_DEVICE := i9300
-PRODUCT_BRAND := smasung
+PRODUCT_BRAND := Samsung
 PRODUCT_MODEL := GT-I9300
