@@ -20,13 +20,13 @@
 #
 
 # Inherit from those products. Most specific first.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
+$(call inherit-product, build/target/product/full.mk)
 # This is where we'd set a backup provider if we had one
 #$(call inherit-product, device/sample/products/backup_overlay.mk)
-$(call inherit-product, device/samsung/crespo/device.mk)
+$(call inherit-product, device/samsung/i9300/device.mk)
 
 # Discard inherited values and use our own instead.
-PRODUCT_NAME := full_crespo
-PRODUCT_DEVICE := crespo
-PRODUCT_BRAND := Android
-PRODUCT_MODEL := Full Android on Crespo
+PRODUCT_NAME := full_i9300
+PRODUCT_DEVICE := i9300
+PRODUCT_BRAND := smasung
+PRODUCT_MODEL := GT-I9300
