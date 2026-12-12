@@ -18,17 +18,8 @@ import re
 import common
 
 def FindRadio(zipfile):
-  matches = []
-  for name in zipfile.namelist():
-    if re.match(r"^RADIO/radio[.](.+[.])?img$", name):
-      matches.append(name)
-  if len(matches) > 1:
-    raise ValueError("multiple radio images in target-files zip!")
-  if matches:
-    print "using %s as radio.img" % (matches[0],)
-    return zipfile.read(matches[0])
-  else:
-    return None
+  print "test One two thwee"
+  return None
 
 def FullOTA_InstallEnd(info):
   try:
