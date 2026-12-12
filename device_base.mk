@@ -53,10 +53,8 @@ PRODUCT_COPY_FILES += \
 
 # Prebuilt kl keymaps
 PRODUCT_COPY_FILES += \
-	device/samsung/i9300/s3c-keypad.kl:system/usr/keylayout/s3c-keypad.kl \
-	device/samsung/i9300/cypress-touchkey.kl:system/usr/keylayout/cypress-touchkey.kl \
-	device/samsung/i9300/sec_jack.kl:system/usr/keylayout/sec_jack.kl \
-	device/samsung/i9300/herring-keypad.kl:system/usr/keylayout/herring-keypad.kl
+	device/samsung/i9300/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl \
+	device/samsung/i9300/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
 
 # Generated kcm keymaps
 PRODUCT_PACKAGES := \
@@ -70,19 +68,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_CHARACTERISTICS := nosdcard
 
-# These are the OpenMAX IL configuration files
-PRODUCT_COPY_FILES += \
-	device/samsung/i9300/sec_mm/sec_omx/sec_omx_core/secomxregistry:system/etc/secomxregistry \
-	device/samsung/i9300/media_profiles.xml:system/etc/media_profiles.xml
-
-
-# These are the OpenMAX IL modules
-PRODUCT_PACKAGES += \
-	libSEC_OMX_Core \
-	libOMX.SEC.AVC.Decoder \
-	libOMX.SEC.M4V.Decoder \
-	libOMX.SEC.M4V.Encoder \
-	libOMX.SEC.AVC.Encoder
 
 # Misc other modules
 PRODUCT_PACKAGES += \
@@ -96,7 +81,6 @@ PRODUCT_PACKAGES += \
 
 # Libs
 PRODUCT_PACKAGES += \
-	libstagefrighthw \
 	com.android.future.usb.accessory
 
 # Input device calibration files
@@ -128,7 +112,7 @@ PRODUCT_PROPERTY_OVERRIDES := \
 # Note that the only such settings should be the ones that are too low-level to
 # be reachable from resources or other mechanisms.
 PRODUCT_PROPERTY_OVERRIDES += \
-       wifi.interface=eth0 \
+       wifi.interface=wlan0 \
        wifi.supplicant_scan_interval=15 \
        dalvik.vm.heapsize=128m
 
