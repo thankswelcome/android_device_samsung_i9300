@@ -1,0 +1,13 @@
+/dev/mali                 0666   system     system
+/dev/ump                  0666   system     graphics
+/dev/ion                  0666   system     system
+/dev/exynos-mem           0660   system     camera
+
+/dev/fimg2d               0666   system     graphics
+
+#ALP Audio
+/dev/srp                  0660   system     audio
+
+/dev/s5p-mfc              0666   system     graphics
+
+/dev/ttySAC*              0660   root       system
