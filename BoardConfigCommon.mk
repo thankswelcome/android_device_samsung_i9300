@@ -22,9 +22,6 @@ TARGET_CPU_ABI2 := armeabi
 TARGET_ARCH_VARIANT_CPU := cortex-a9
 TARGET_CPU_VARIANT := cortex-a9
 
-BOARD_HAVE_BLUETOOTH := false
-BOARD_HAVE_BLUETOOTH_BCM := false
-
 TARGET_NO_BOOTLOADER := true
 
 TARGET_NO_KERNEL := false
@@ -42,16 +39,13 @@ ARCH_ARM_HAVE_TLS_REGISTER := true
 
 USE_CAMERA_STUB := true
 
-BOARD_USES_HGL := true
-BOARD_USES_OVERLAY := true
-
 
 BOARD_NAND_PAGE_SIZE := 4096
 BOARD_NAND_SPARE_SIZE := 128
 
 BOARD_KERNEL_BASE := 0x40000000
-BOARD_KERNEL_PAGESIZE := 4096
-BOARD_KERNEL_CMDLINE := console=ttyFIQ0 no_console_suspend
+BOARD_KERNEL_PAGESIZE := 2048
+BOARD_KERNEL_CMDLINE := "console=ttySAC2,115200"
 
 #TARGET_RECOVERY_UI_LIB := librecovery_ui_i9300
 TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/i9300
@@ -70,9 +64,7 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 BOARD_WPA_SUPPLICANT_DRIVER := WEXT
 BOARD_WLAN_DEVICE := bcmdhd
 WIFI_DRIVER_MODULE_PATH     := "/system/lib/modules/dhd.ko"
-WIFI_DRIVER_FW_STA_PATH     := "/vendor/firmware/fw_bcm4329.bin"
-WIFI_DRIVER_FW_AP_PATH      := "/vendor/firmware/fw_bcm4329_apsta.bin"
 WIFI_DRIVER_MODULE_NAME     :=  "dhd"
-WIFI_DRIVER_MODULE_ARG      :=  "firmware_path=/vendor/firmware/fw_bcm4329.bin nvram_path=/vendor/firmware/nvram_net.txt"
+WIFI_DRIVER_MODULE_ARG      :=  "firmware_path=/system/etc/wifi/bcmdhd_sta.bin nvram_path=/system/etc/wifi/nvram_net.txt"
 
 BOARD_HAS_NO_SELECT_BUTTON := true

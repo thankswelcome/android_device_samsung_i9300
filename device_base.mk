@@ -48,32 +48,26 @@ PRODUCT_COPY_FILES := \
 
 # Init files
 PRODUCT_COPY_FILES += \
-	device/samsung/i9300/init.herring.rc:root/init.herring.rc \
-	device/samsung/i9300/ueventd.herring.rc:root/ueventd.herring.rc
+	device/samsung/i9300/init.smdk4x12.rc:root/init.smdk4x12.rc \
+	device/samsung/i9300/ueventd.smdk4x12.rc:root/ueventd.smdk4x12.rc
 
 # Prebuilt kl keymaps
 PRODUCT_COPY_FILES += \
 	device/samsung/i9300/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl \
 	device/samsung/i9300/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
 
-# Generated kcm keymaps
-PRODUCT_PACKAGES := \
-	s3c-keypad.kcm \
-	cypress-touchkey.kcm
-
 # Filesystem management tools
 PRODUCT_PACKAGES += \
 	make_ext4fs \
 	setup_fs
 
-PRODUCT_CHARACTERISTICS := nosdcard
+# PRODUCT_CHARACTERISTICS := nosdcard
 
 
 # Misc other modules
 PRODUCT_PACKAGES += \
 	lights.s5pc110 \
-	overlay.s5pc110 \
-	sensors.herring
+	sensors.s5pc110
 
 # Samsung Specific tools
 PRODUCT_PACKAGES += \
@@ -82,26 +76,6 @@ PRODUCT_PACKAGES += \
 # Libs
 PRODUCT_PACKAGES += \
 	com.android.future.usb.accessory
-
-# Input device calibration files
-PRODUCT_COPY_FILES += \
-	device/samsung/i9300/mxt224_ts_input.idc:system/usr/idc/mxt224_ts_input.idc
-
-# These are the hardware-specific features
-PRODUCT_COPY_FILES += \
-	frameworks/base/data/etc/handheld_core_hardware.xml:system/etc/permissions/handheld_core_hardware.xml \
-	frameworks/base/data/etc/android.hardware.camera.flash-autofocus.xml:system/etc/permissions/android.hardware.camera.flash-autofocus.xml \
-	frameworks/base/data/etc/android.hardware.camera.front.xml:system/etc/permissions/android.hardware.camera.front.xml \
-	frameworks/base/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml \
-	frameworks/base/data/etc/android.hardware.wifi.xml:system/etc/permissions/android.hardware.wifi.xml \
-	frameworks/base/data/etc/android.hardware.sensor.proximity.xml:system/etc/permissions/android.hardware.sensor.proximity.xml \
-	frameworks/base/data/etc/android.hardware.sensor.light.xml:system/etc/permissions/android.hardware.sensor.light.xml \
-	frameworks/base/data/etc/android.hardware.sensor.gyroscope.xml:system/etc/permissions/android.hardware.sensor.gyroscope.xml \
-	frameworks/base/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:system/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
-	frameworks/base/data/etc/android.hardware.nfc.xml:system/etc/permissions/android.hardware.nfc.xml \
-	frameworks/base/data/etc/android.software.sip.voip.xml:system/etc/permissions/android.software.sip.voip.xml \
-	frameworks/base/data/etc/android.hardware.usb.accessory.xml:system/etc/permissions/android.hardware.usb.accessory.xml \
-	packages/wallpapers/LivePicker/android.software.live_wallpaper.xml:system/etc/permissions/android.software.live_wallpaper.xml
 
 # The OpenGL ES API level that is natively supported by this device.
 # This is a 16.16 fixed point number
@@ -127,14 +101,10 @@ PRODUCT_LOCALES += hdpi
 
 
 ifeq ($(TARGET_PREBUILT_WIFI_MODULE),)
-LOCAL_WIFI_MODULE := device/samsung/i9300/bcm4329.ko
+LOCAL_WIFI_MODULE := device/samsung/i9300/dhd.ko
 else
 LOCAL_WIFI_MODULE := $(TARGET_PREBUILT_WIFI_MODULE)
 endif
-
-PRODUCT_COPY_FILES += \
-	$(LOCAL_WIFI_MODULE):system/modules/bcm4329.ko \
-	device/samsung/i9300/scsi_wait_scan.ko:system/modules/scsi_wait_scan.ko
 
 ifeq ($(TARGET_PREBUILT_KERNEL),)
 LOCAL_KERNEL := device/samsung/i9300/kernel

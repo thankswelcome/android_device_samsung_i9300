@@ -34,10 +34,6 @@
 # and is used by people who have access to binary versions of the drivers
 # but not to the original vendor tree. Be sure to update both.
 
-# These are the hardware-specific features
-PRODUCT_COPY_FILES := \
-	frameworks/base/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml \
-
 $(call inherit-product, device/samsung/i9300/device_base.mk)
 
 # See comment at the top of this file. This is where the other
