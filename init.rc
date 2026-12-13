@@ -1,4 +1,3 @@
-# thanks When edit?
 on early-init
     start ueventd
 
