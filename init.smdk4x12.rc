@@ -19,4 +19,4 @@ on boot
     # Framework directories
     mkdir /data/system 0775 system system
     mkdir /data/tombstones 0777 system system
-    chmod 0660 /data/tombstones
+    chmod 0770 /data/tombstones
