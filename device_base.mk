@@ -48,6 +48,7 @@ PRODUCT_COPY_FILES := \
 
 # Init files
 PRODUCT_COPY_FILES += \
+    device/samsung/i9300/init.rc:root/init.rc \
 	device/samsung/i9300/init.smdk4x12.rc:root/init.smdk4x12.rc \
 	device/samsung/i9300/ueventd.smdk4x12.rc:root/ueventd.smdk4x12.rc
 
