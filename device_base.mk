@@ -43,8 +43,8 @@
 
 # These are the hardware-specific configuration files
 PRODUCT_COPY_FILES := \
-	device/samsung/i9300/vold.fstab:system/etc/vold.fstab \
-	device/samsung/i9300/egl.cfg:system/lib/egl/egl.cfg
+	device/samsung/i9300/connfigs/vold.fstab:system/etc/vold.fstab \
+	device/samsung/i9300/configs/egl.cfg:system/lib/egl/egl.cfg
 
 # Init files
 PRODUCT_COPY_FILES += \
