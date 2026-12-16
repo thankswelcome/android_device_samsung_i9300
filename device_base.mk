@@ -39,7 +39,7 @@
 # These is the hardware-specific overlay, which points to the location
 # of hardware-specific resource overrides, typically the frameworks and
 # application settings that are stored in resourced.
-DEVICE_PACKAGE_OVERLAYS += device/samsung/i9300/overlay
+# DEVICE_PACKAGE_OVERLAYS += device/samsung/i9300/overlay
 
 # These are the hardware-specific configuration files
 PRODUCT_COPY_FILES := \
@@ -58,16 +58,12 @@ PRODUCT_COPY_FILES += \
 
 # Filesystem management tools
 PRODUCT_PACKAGES += \
-	make_ext4fs \
-	setup_fs
-
-# PRODUCT_CHARACTERISTICS := nosdcard
-
+	make_ext4fs
 
 # Misc other modules
 PRODUCT_PACKAGES += \
-	lights.s5pc110 \
-	sensors.s5pc110
+#	lights.s5pc110 \
+#	sensors.s5pc110
 
 # Samsung Specific tools
 PRODUCT_PACKAGES += \
@@ -98,13 +94,6 @@ PRODUCT_TAGS += dalvik.gc.type-precise
 # this file must pay attention to the fact that the first entry in the final
 # PRODUCT_LOCALES expansion must not be a density.
 PRODUCT_LOCALES += hdpi
-
-
-ifeq ($(TARGET_PREBUILT_WIFI_MODULE),)
-LOCAL_WIFI_MODULE := device/samsung/i9300/dhd.ko
-else
-LOCAL_WIFI_MODULE := $(TARGET_PREBUILT_WIFI_MODULE)
-endif
 
 ifeq ($(TARGET_PREBUILT_KERNEL),)
 LOCAL_KERNEL := device/samsung/i9300/kernel
