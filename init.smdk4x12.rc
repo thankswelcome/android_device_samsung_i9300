@@ -1,6 +1,10 @@
 # Init for devices built on Samsung SMDK4412 platform
 
-import /init.smdk4x12.usb.rc
+on init
+    write /sys/class/android_usb/android0/iSerial ${ro.serialno}
+    write /sys/class/android_usb/android0/f_rndis/manufacturer Samsung
+    write /sys/class/android_usb/android0/f_rndis/vendorID 04e8
+    write /sys/class/android_usb/android0/f_rndis/wceis 1
 
 on fs
     mount ext4 /dev/block/mmcblk0p9 /system ro noatime
@@ -20,3 +24,11 @@ on boot
     mkdir /data/system 0775 system system
     mkdir /data/tombstones 0777 system system
     chmod 0777 /data/tombstones
+
+    write /sys/class/android_usb/android0/enable 0
+    write /sys/class/android_usb/android0/idVendor 04e8
+    write /sys/class/android_usb/android0/idProduct 685c
+    write /sys/class/android_usb/android0/iManufacturer ${ro.product.manufacturer}
+    write /sys/class/android_usb/android0/iProduct ${ro.product.model}
+    write /sys/class/android_usb/android0/functions adb
+    write /sys/class/android_usb/android0/enable 1
