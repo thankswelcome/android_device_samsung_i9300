@@ -82,7 +82,7 @@ PRODUCT_PACKAGES += \
 
 # Misc other modules
 PRODUCT_PACKAGES += \
-#	lights.s5pc110 \
+	lights.$(TARGET_BOOTLOADER_BOARD_NAME) \
 	sensors.$(TARGET_BOOTLOADER_BOARD_NAME)
 
 # Samsung Specific tools
