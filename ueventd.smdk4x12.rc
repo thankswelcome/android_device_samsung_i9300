@@ -35,5 +35,13 @@
 
 /dev/input/*              0666   root       input
 
+/dev/accelerometer        0666   root       input
+/dev/barometer            0666   root       input
+
+/dev/lsm330dlc_gyro_misc  0666   root       input
+
+/dev/akm8975              0666   root       input
+/dev/akm8963              0666   root       input
+
 # for wifi
 /dev/rfkill               0666   system     system
