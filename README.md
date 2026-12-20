@@ -1,7 +1,6 @@
 # still In development
 
-hey Future me...
-### quarter Progress which's good but not enough
+hey Future me... **quarter Progress but not enough**
 # thank Them!
 ## 1. android_device_samsung:
 ### [s5670](https://github.com/tjstyle/android_device_samsung_s5670)
