@@ -18,7 +18,7 @@
 #
 
 # Set this up here so that BoardConfigVendor.mk can override it
-BOARD_USES_GENERIC_AUDIO := false
+BOARD_USES_GENERIC_AUDIO := true
 
 # Use the non-open-source parts, if they're present
 -include vendor/samsung/i9300/BoardConfigVendor.mk
