@@ -57,3 +57,6 @@ TARGET_GLOBAL_CFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
 TARGET_GLOBAL_CPPFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
 
 BOARD_HAS_NO_SELECT_BUTTON := true
+
+# assert
+TARGET_OTA_ASSERT_DEVICE := galaxys3,Galaxys3,GalaxyS3,GT-I9300,m0,M0,i9300,I9300,smdk4x12,SMDK4X12,s3,SIII,siii,gt-i9300,Gt-i9300,gT-i9300,gT-I9300,GT-i9300,gti9300,gtI9300,gTI9300,GTI9300
