@@ -23,9 +23,9 @@
  */
 void Disp_StartMessage(void)
 {
-	ALOGI("AK8975 Daemon for Open Source v20120329.");
-	ALOGI("Debug: %s", ((ENABLE_AKMDEBUG)?("ON"):("OFF")));
-	ALOGI("Debug level: %d", DBG_LEVEL);
+	LOGI("AK8975 Daemon for Open Source v20120329.");
+	LOGI("Debug: %s", ((ENABLE_AKMDEBUG)?("ON"):("OFF")));
+	LOGI("Debug level: %d", DBG_LEVEL);
 }
 
 /*!
@@ -33,7 +33,7 @@ void Disp_StartMessage(void)
  */
 void Disp_EndMessage(int ret)
 {
-	ALOGI("AK8975 for Android end (%d).", ret);
+	LOGI("AK8975 for Android end (%d).", ret);
 }
 
 /*!

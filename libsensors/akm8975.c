@@ -71,14 +71,14 @@ int akfs_get_magnetic_field(struct akm8975_data *akm8975_data, short *mag_data)
 	/* Sensitivity adjustment, i.e. multiply ASA, is done in this function. */
 	rc = AKFS_DecompAK8975(mag_data, 1, &params->mi_asa, AKFS_HDATA_SIZE, params->mfv_hdata);
 	if (rc == AKFS_ERROR) {
-		ALOGE("Failed to decomp!");
+		LOGE("Failed to decomp!");
 		return -1;
 	}
 
 	/* Adjust coordination */
 	rc = AKFS_Rotate(params->m_hpat, &params->mfv_hdata[0]);
 	if (rc == AKFS_ERROR) {
-		ALOGE("Failed to rotate!");
+		LOGE("Failed to rotate!");
 		return -1;
 	}
 
@@ -92,14 +92,14 @@ int akfs_get_magnetic_field(struct akm8975_data *akm8975_data, short *mag_data)
 		&params->mfv_ho, &params->mfv_hs, AK8975_HSENSE_TARGET,
 		AKFS_HDATA_SIZE, params->mfv_hvbuf);
 	if (rc == AKFS_ERROR) {
-		ALOGE("Failed to normalize!");
+		LOGE("Failed to normalize!");
 		return -1;
 	}
 
 	/* Averaging */
 	rc = AKFS_VbAve(AKFS_HDATA_SIZE, params->mfv_hvbuf, CSPEC_HNAVE_V, &params->mfv_hvec);
 	if (rc == AKFS_ERROR) {
-		ALOGE("Failed to average!");
+		LOGE("Failed to average!");
 		return -1;
 	}
 
@@ -190,24 +190,24 @@ void *akm8975_thread(void *thread_data)
 			mode = AK8975_MODE_SNG_MEASURE;
 			rc = ioctl(device_fd, ECS_IOCTL_SET_MODE, &mode);
 			if (rc < 0) {
-				ALOGE("%s: Unable to set akm8975 mode", __func__);
+				LOGE("%s: Unable to set akm8975 mode", __func__);
 				return NULL;
 			}
 
 			memset(&i2c_data, 0, sizeof(i2c_data));
 			rc = ioctl(device_fd, ECS_IOCTL_GETDATA, &i2c_data);
 			if (rc < 0) {
-				ALOGE("%s: Unable to get akm8975 data", __func__);
+				LOGE("%s: Unable to get akm8975 data", __func__);
 				return NULL;
 			}
 
 			if (!(i2c_data[0] & 0x01)) {
-				ALOGE("%s: akm8975 data is not ready", __func__);
+				LOGE("%s: akm8975 data is not ready", __func__);
 				continue;
 			}
 
 			if (i2c_data[7] & (1 << 2) || i2c_data[7] & (1 << 3)) {
-				ALOGE("%s: akm8975 data read error or overflow", __func__);
+				LOGE("%s: akm8975 data read error or overflow", __func__);
 				continue;
 			}
 
@@ -217,7 +217,7 @@ void *akm8975_thread(void *thread_data)
 
 			rc = akfs_get_magnetic_field(data, (short *) &mag_data);
 			if (rc < 0) {
-				ALOGE("%s: Unable to get AKFS magnetic field", __func__);
+				LOGE("%s: Unable to get AKFS magnetic field", __func__);
 				continue;
 			}
 
@@ -256,7 +256,7 @@ int akm8975_init(struct exynos_sensors_handlers *handlers,
 	int rc;
 	int i;
 
-	ALOGD("%s(%p, %p)", __func__, handlers, device);
+	LOGD("%s(%p, %p)", __func__, handlers, device);
 
 	if (handlers == NULL)
 		return -EINVAL;
@@ -273,21 +273,21 @@ int akm8975_init(struct exynos_sensors_handlers *handlers,
 
 	device_fd = open("/dev/akm8975", O_RDONLY);
 	if (device_fd < 0) {
-		ALOGE("%s: Unable to open device", __func__);
+		LOGE("%s: Unable to open device", __func__);
 		goto error;
 	}
 
 	mode = AK8975_MODE_POWER_DOWN;
 	rc = ioctl(device_fd, ECS_IOCTL_SET_MODE, &mode);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set akm8975 mode", __func__);
+		LOGE("%s: Unable to set akm8975 mode", __func__);
 		goto error;
 	}
 
 	mode = AK8975_MODE_FUSE_ACCESS;
 	rc = ioctl(device_fd, ECS_IOCTL_SET_MODE, &mode);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set akm8975 mode", __func__);
+		LOGE("%s: Unable to set akm8975 mode", __func__);
 		goto error;
 	}
 
@@ -295,16 +295,16 @@ int akm8975_init(struct exynos_sensors_handlers *handlers,
 	i2c_data[1] = AK8975_FUSE_ASAY;
 	rc = ioctl(device_fd, ECS_IOCTL_READ, &i2c_data);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set read akm8975 FUSE data", __func__);
+		LOGE("%s: Unable to set read akm8975 FUSE data", __func__);
 		goto error;
 	}
 
-	ALOGD("AKM8975 ASA (Sensitivity Adjustment) values are: (%d, %d, %d)",
+	LOGD("AKM8975 ASA (Sensitivity Adjustment) values are: (%d, %d, %d)",
 		i2c_data[1], i2c_data[2], i2c_data[3]);
 
 	rc = akfs_init(data, &i2c_data[1], AKFS_PAT);
 	if (rc < 0) {
-		ALOGE("%s: Unable to init AKFS", __func__);
+		LOGE("%s: Unable to init AKFS", __func__);
 		goto error;
 	}
 
@@ -312,28 +312,28 @@ int akm8975_init(struct exynos_sensors_handlers *handlers,
 	i2c_data[1] = AK8975_REG_WIA;
 	rc = ioctl(device_fd, ECS_IOCTL_READ, &i2c_data);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set read akm8975 FUSE data", __func__);
+		LOGE("%s: Unable to set read akm8975 FUSE data", __func__);
 		goto error;
 	}
 
-	ALOGD("AKM8975 WIA (Device ID) value is: 0x%x", i2c_data[1]);
+	LOGD("AKM8975 WIA (Device ID) value is: 0x%x", i2c_data[1]);
 
 	mode = AK8975_MODE_POWER_DOWN;
 	rc = ioctl(device_fd, ECS_IOCTL_SET_MODE, &mode);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set akm8975 mode", __func__);
+		LOGE("%s: Unable to set akm8975 mode", __func__);
 		goto error;
 	}
 
 	uinput_fd = uinput_rel_create("magnetic");
 	if (uinput_fd < 0) {
-		ALOGD("%s: Unable to create uinput", __func__);
+		LOGD("%s: Unable to create uinput", __func__);
 		goto error;
 	}
 
 	input_fd = input_open("magnetic");
 	if (input_fd < 0) {
-		ALOGE("%s: Unable to open magnetic input", __func__);
+		LOGE("%s: Unable to open magnetic input", __func__);
 		goto error;
 	}
 
@@ -347,7 +347,7 @@ int akm8975_init(struct exynos_sensors_handlers *handlers,
 
 	rc = pthread_create(&data->thread, &thread_attr, akm8975_thread, (void *) handlers);
 	if (rc < 0) {
-		ALOGE("%s: Unable to create acceleration thread", __func__);
+		LOGE("%s: Unable to create acceleration thread", __func__);
 		pthread_mutex_destroy(&data->mutex);
 		goto error;
 	}
@@ -384,7 +384,7 @@ int akm8975_deinit(struct exynos_sensors_handlers *handlers)
 	short mode;
 	int rc;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -410,7 +410,7 @@ int akm8975_deinit(struct exynos_sensors_handlers *handlers)
 	mode = AK8975_MODE_POWER_DOWN;
 	rc = ioctl(data->device_fd, ECS_IOCTL_SET_MODE, &mode);
 	if (rc < 0)
-		ALOGE("%s: Unable to set akm8975 mode", __func__);
+		LOGE("%s: Unable to set akm8975 mode", __func__);
 
 	if (data->device_fd >= 0)
 		close(data->device_fd);
@@ -428,7 +428,7 @@ int akm8975_activate(struct exynos_sensors_handlers *handlers)
 	AK8975PRMS *akfs_params;
 	int rc;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -439,7 +439,7 @@ int akm8975_activate(struct exynos_sensors_handlers *handlers)
 	/* Read setting files from a file */
 	rc = AKFS_LoadParameters(akfs_params, AKFS_CONFIG_PATH);
 	if (rc != AKM_SUCCESS)
-		ALOGE("%s: Unable to read AKFS parameters", __func__);
+		LOGE("%s: Unable to read AKFS parameters", __func__);
 
 	/* Initialize buffer */
 	AKFS_InitBuffer(AKFS_HDATA_SIZE, akfs_params->mfv_hdata);
@@ -466,7 +466,7 @@ int akm8975_deactivate(struct exynos_sensors_handlers *handlers)
 	short mode;
 	int rc;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -481,12 +481,12 @@ int akm8975_deactivate(struct exynos_sensors_handlers *handlers)
 	/* Write setting files to a file */
 	rc = AKFS_SaveParameters(akfs_params, AKFS_CONFIG_PATH);
 	if (rc != AKM_SUCCESS)
-		ALOGE("%s: Unable to write AKFS parameters", __func__);
+		LOGE("%s: Unable to write AKFS parameters", __func__);
 
 	mode = AK8975_MODE_POWER_DOWN;
 	rc = ioctl(device_fd, ECS_IOCTL_SET_MODE, &mode);
 	if (rc < 0)
-		ALOGE("%s: Unable to set akm8975 mode", __func__);
+		LOGE("%s: Unable to set akm8975 mode", __func__);
 
 	handlers->activated = 0;
 
@@ -497,7 +497,7 @@ int akm8975_set_delay(struct exynos_sensors_handlers *handlers, long int delay)
 {
 	struct akm8975_data *data;
 
-	ALOGD("%s(%p, %ld)", __func__, handlers, delay);
+	LOGD("%s(%p, %ld)", __func__, handlers, delay);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -522,7 +522,7 @@ int akm8975_get_data(struct exynos_sensors_handlers *handlers,
 	int input_fd;
 	int rc;
 
-//	ALOGD("%s(%p, %p)", __func__, handlers, event);
+//	LOGD("%s(%p, %p)", __func__, handlers, event);
 
 	if (handlers == NULL || handlers->data == NULL || event == NULL)
 		return -EINVAL;

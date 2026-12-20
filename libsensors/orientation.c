@@ -155,7 +155,7 @@ int orientation_fill(struct exynos_sensors_handlers *handlers,
 {
 	struct orientation_data *data;
 
-//	ALOGD("%s(%p, %p, %p)", __func__, handlers, acceleration, magnetic);
+//	LOGD("%s(%p, %p, %p)", __func__, handlers, acceleration, magnetic);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -187,7 +187,7 @@ int orientation_init(struct exynos_sensors_handlers *handlers,
 	int rc;
 	int i;
 
-	ALOGD("%s(%p, %p)", __func__, handlers, device);
+	LOGD("%s(%p, %p)", __func__, handlers, device);
 
 	if (handlers == NULL || device == NULL)
 		return -EINVAL;
@@ -205,19 +205,19 @@ int orientation_init(struct exynos_sensors_handlers *handlers,
 	}
 
 	if (data->acceleration_sensor == NULL || data->magnetic_sensor == NULL) {
-		ALOGE("%s: Missing sensors for orientation", __func__);
+		LOGE("%s: Missing sensors for orientation", __func__);
 		goto error;
 	}
 
 	uinput_fd = uinput_rel_create("orientation");
 	if (uinput_fd < 0) {
-		ALOGD("%s: Unable to create uinput", __func__);
+		LOGD("%s: Unable to create uinput", __func__);
 		goto error;
 	}
 
 	input_fd = input_open("orientation");
 	if (input_fd < 0) {
-		ALOGE("%s: Unable to open orientation input", __func__);
+		LOGE("%s: Unable to open orientation input", __func__);
 		goto error;
 	}
 
@@ -231,7 +231,7 @@ int orientation_init(struct exynos_sensors_handlers *handlers,
 
 	rc = pthread_create(&data->thread, &thread_attr, orientation_thread, (void *) handlers);
 	if (rc < 0) {
-		ALOGE("%s: Unable to create orientation thread", __func__);
+		LOGE("%s: Unable to create orientation thread", __func__);
 		pthread_mutex_destroy(&data->mutex);
 		goto error;
 	}
@@ -262,7 +262,7 @@ int orientation_deinit(struct exynos_sensors_handlers *handlers)
 {
 	struct orientation_data *data;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -295,7 +295,7 @@ int orientation_activate(struct exynos_sensors_handlers *handlers)
 {
 	struct orientation_data *data;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -323,7 +323,7 @@ int orientation_deactivate(struct exynos_sensors_handlers *handlers)
 {
 	struct orientation_data *data;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -350,7 +350,7 @@ int orientation_set_delay(struct exynos_sensors_handlers *handlers, long int del
 {
 	struct orientation_data *data;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -384,7 +384,7 @@ int orientation_get_data(struct exynos_sensors_handlers *handlers,
 	int input_fd = -1;
 	int rc;
 
-//	ALOGD("%s(%p, %p)", __func__, handlers, event);
+//	LOGD("%s(%p, %p)", __func__, handlers, event);
 
 	if (handlers == NULL || handlers->data == NULL || event == NULL)
 		return -EINVAL;

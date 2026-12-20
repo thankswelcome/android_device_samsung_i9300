@@ -63,7 +63,7 @@ static void* thread_main(void* args)
 static void signal_handler(int sig)
 {
 	if (sig == SIGINT) {
-		ALOGE("SIGINT signal");
+		LOGE("SIGINT signal");
 		g_stopRequest = 1;
 		g_mainQuit = AKD_TRUE;
 	}
@@ -143,7 +143,7 @@ int OptParse(
                 AKMDEBUG(DBG_LEVEL2, "%s: Dbg Zone=%d\n", __FUNCTION__, g_dbgzone);
                 break;
 			default:
-				ALOGE("%s: Invalid argument", argv[0]);
+				LOGE("%s: Invalid argument", argv[0]);
 				return 0;
 		}
 	}
@@ -159,7 +159,7 @@ int OptParse(
 	}
 	/* Error */
 	if (*layout_patno == PAT_INVALID) {
-		ALOGE("No layout is specified.");
+		LOGE("No layout is specified.");
 		return 0;
 	}
 #endif
@@ -255,9 +255,9 @@ int main(int argc, char **argv)
 			goto MAIN_QUIT;
 		}
 		if (st == 0) {
-			ALOGI("Suspended.");
+			LOGI("Suspended.");
 		} else {
-			ALOGI("Compass Opened.");
+			LOGI("Compass Opened.");
 			/* Reset flag */
 			g_stopRequest = 0;
 			/* Start measurement thread. */
@@ -274,7 +274,7 @@ int main(int argc, char **argv)
 			/* Wait thread completion. */
 			g_stopRequest = 1;
 			pthread_join(s_thread, NULL);
-			ALOGI("Compass Closed.");
+			LOGI("Compass Closed.");
 		}
 	}
 

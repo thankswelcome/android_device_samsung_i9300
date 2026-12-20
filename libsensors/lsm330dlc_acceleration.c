@@ -88,7 +88,7 @@ void *lsm330dlc_acceleration_thread(void *thread_data)
 			memset(&values, 0, sizeof(values));
 			rc = ioctl(device_fd, LSM330DLC_ACCEL_IOCTL_READ_XYZ, &values);
 			if (rc < 0) {
-				ALOGE("%s: Unable to set read XYZ", __func__);
+				LOGE("%s: Unable to set read XYZ", __func__);
 				return NULL;
 			}
 
@@ -125,7 +125,7 @@ int lsm330dlc_acceleration_init(struct exynos_sensors_handlers *handlers,
 	int rc;
 	int i;
 
-	ALOGD("%s(%p, %p)", __func__, handlers, device);
+	LOGD("%s(%p, %p)", __func__, handlers, device);
 
 	if (handlers == NULL)
 		return -EINVAL;
@@ -142,19 +142,19 @@ int lsm330dlc_acceleration_init(struct exynos_sensors_handlers *handlers,
 
 	device_fd = open("/dev/accelerometer", O_RDONLY);
 	if (device_fd < 0) {
-		ALOGE("%s: Unable to open device", __func__);
+		LOGE("%s: Unable to open device", __func__);
 		goto error;
 	}
 
 	uinput_fd = uinput_rel_create("acceleration");
 	if (uinput_fd < 0) {
-		ALOGD("%s: Unable to create uinput", __func__);
+		LOGD("%s: Unable to create uinput", __func__);
 		goto error;
 	}
 
 	input_fd = input_open("acceleration");
 	if (input_fd < 0) {
-		ALOGE("%s: Unable to open acceleration input", __func__);
+		LOGE("%s: Unable to open acceleration input", __func__);
 		goto error;
 	}
 
@@ -168,7 +168,7 @@ int lsm330dlc_acceleration_init(struct exynos_sensors_handlers *handlers,
 
 	rc = pthread_create(&data->thread, &thread_attr, lsm330dlc_acceleration_thread, (void *) handlers);
 	if (rc < 0) {
-		ALOGE("%s: Unable to create acceleration thread", __func__);
+		LOGE("%s: Unable to create acceleration thread", __func__);
 		pthread_mutex_destroy(&data->mutex);
 		goto error;
 	}
@@ -203,7 +203,7 @@ int lsm330dlc_acceleration_deinit(struct exynos_sensors_handlers *handlers)
 {
 	struct lsm330dlc_acceleration_data *data;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -243,7 +243,7 @@ int lsm330dlc_acceleration_activate(struct exynos_sensors_handlers *handlers)
 	int enable;
 	int rc;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -257,7 +257,7 @@ int lsm330dlc_acceleration_activate(struct exynos_sensors_handlers *handlers)
 	enable = 1;
 	rc = ioctl(device_fd, LSM330DLC_ACCEL_IOCTL_SET_ENABLE, &enable);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set enable", __func__);
+		LOGE("%s: Unable to set enable", __func__);
 		return -1;
 	}
 
@@ -274,7 +274,7 @@ int lsm330dlc_acceleration_deactivate(struct exynos_sensors_handlers *handlers)
 	int enable;
 	int rc;
 
-	ALOGD("%s(%p)", __func__, handlers);
+	LOGD("%s(%p)", __func__, handlers);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -288,7 +288,7 @@ int lsm330dlc_acceleration_deactivate(struct exynos_sensors_handlers *handlers)
 	enable = 0;
 	rc = ioctl(device_fd, LSM330DLC_ACCEL_IOCTL_SET_ENABLE, &enable);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set enable", __func__);
+		LOGE("%s: Unable to set enable", __func__);
 		return -1;
 	}
 
@@ -304,7 +304,7 @@ int lsm330dlc_acceleration_set_delay(struct exynos_sensors_handlers *handlers, l
 	int device_fd;
 	int rc;
 
-	ALOGD("%s(%p, %ld)", __func__, handlers, delay);
+	LOGD("%s(%p, %ld)", __func__, handlers, delay);
 
 	if (handlers == NULL || handlers->data == NULL)
 		return -EINVAL;
@@ -318,7 +318,7 @@ int lsm330dlc_acceleration_set_delay(struct exynos_sensors_handlers *handlers, l
 	d = (unsigned long long) delay;
 	rc = ioctl(device_fd, LSM330DLC_ACCEL_IOCTL_SET_DELAY, &d);
 	if (rc < 0) {
-		ALOGE("%s: Unable to set delay", __func__);
+		LOGE("%s: Unable to set delay", __func__);
 		return -1;
 	}
 
@@ -340,7 +340,7 @@ int lsm330dlc_acceleration_get_data(struct exynos_sensors_handlers *handlers,
 	int input_fd;
 	int rc;
 
-//	ALOGD("%s(%p, %p)", __func__, handlers, event);
+//	LOGD("%s(%p, %p)", __func__, handlers, event);
 
 	if (handlers == NULL || handlers->data == NULL || event == NULL)
 		return -EINVAL;

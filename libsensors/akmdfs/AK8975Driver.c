@@ -81,11 +81,11 @@ int16_t AKD_TxData(
 	char buf[RWBUF_SIZE];
 
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 	if (numberOfBytesToWrite > (RWBUF_SIZE-2)) {
-		ALOGE("%s: Tx size is too large.", __FUNCTION__);
+		LOGE("%s: Tx size is too large.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 
@@ -134,11 +134,11 @@ int16_t AKD_RxData(
 	memset(data, 0, numberOfBytesToRead);
 
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 	if (numberOfBytesToRead > (RWBUF_SIZE-1)) {
-		ALOGE("%s: Rx size is too large.", __FUNCTION__);
+		LOGE("%s: Rx size is too large.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 
@@ -176,7 +176,7 @@ int16_t AKD_GetMagneticData(BYTE data[SENSOR_DATA_SIZE])
 	memset(data, 0, SENSOR_DATA_SIZE);
 
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 
@@ -199,7 +199,7 @@ int16_t AKD_GetMagneticData(BYTE data[SENSOR_DATA_SIZE])
 void AKD_SetYPR(const int buf[YPR_DATA_SIZE])
 {
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 	} else {
 		if (ioctl(s_fdDev, ECS_IOCTL_SET_YPR, buf) < 0) {
 			AKMERROR_STR("ioctl");
@@ -212,7 +212,7 @@ void AKD_SetYPR(const int buf[YPR_DATA_SIZE])
 int AKD_GetOpenStatus(int* status)
 {
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 	if (ioctl(s_fdDev, ECS_IOCTL_GET_OPEN_STATUS, status) < 0) {
@@ -227,7 +227,7 @@ int AKD_GetOpenStatus(int* status)
 int AKD_GetCloseStatus(int* status)
 {
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 	if (ioctl(s_fdDev, ECS_IOCTL_GET_CLOSE_STATUS, status) < 0) {
@@ -247,7 +247,7 @@ int AKD_GetCloseStatus(int* status)
 int16_t AKD_SetMode(const BYTE mode)
 {
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 
@@ -268,7 +268,7 @@ int16_t AKD_SetMode(const BYTE mode)
 int16_t AKD_GetDelay(int64_t delay[AKM_NUM_SENSORS])
 {
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.\n", __FUNCTION__);
+		LOGE("%s: Device file is not opened.\n", __FUNCTION__);
 		return AKD_FAIL;
 	}
 	if (ioctl(s_fdDev, ECS_IOCTL_GET_DELAY, delay) < 0) {
@@ -286,7 +286,7 @@ int16_t AKD_GetLayout(int16_t* layout)
 	char tmp;
 
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 
@@ -303,7 +303,7 @@ int16_t AKD_GetLayout(int16_t* layout)
 int16_t AKD_GetAccelerationData(int16_t data[3])
 {
 	if (s_fdDev < 0) {
-		ALOGE("%s: Device file is not opened.", __FUNCTION__);
+		LOGE("%s: Device file is not opened.", __FUNCTION__);
 		return AKD_FAIL;
 	}
 	if (ioctl(s_fdDev, ECS_IOCTL_GET_ACCEL, data) < 0) {

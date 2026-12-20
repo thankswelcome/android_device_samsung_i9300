@@ -125,10 +125,10 @@
 
 /***** Error output *******************************************/
 #define AKMERROR \
-	ALOGE("%s:%d Error.", __FUNCTION__, __LINE__)
+	LOGE("%s:%d Error.", __FUNCTION__, __LINE__)
 
 #define AKMERROR_STR(api) \
-	ALOGE("%s:%d %s Error (%s).", \
+	LOGE("%s:%d %s Error (%s).", \
 	  		  __FUNCTION__, __LINE__, (api), strerror(errno))
 
 /*** Type declaration *********************************************************/

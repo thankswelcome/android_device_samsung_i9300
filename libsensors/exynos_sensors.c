@@ -81,7 +81,7 @@ int exynos_sensors_activate(struct sensors_poll_device_t *dev, int handle, int e
 	struct exynos_sensors_device *device;
 	int i;
 
-	ALOGD("%s(%p, %d, %d)", __func__, dev, handle, enabled);
+	LOGD("%s(%p, %d, %d)", __func__, dev, handle, enabled);
 
 	if (dev == NULL)
 		return -EINVAL;
@@ -120,7 +120,7 @@ int exynos_sensors_set_delay(struct sensors_poll_device_t *dev, int handle, int6
 	struct exynos_sensors_device *device;
 	int i;
 
-	ALOGD("%s(%p, %d, %ld)", __func__, dev, handle, (long int) ns);
+	LOGD("%s(%p, %d, %ld)", __func__, dev, handle, (long int) ns);
 
 	if (dev == NULL)
 		return -EINVAL;
@@ -149,7 +149,7 @@ int exynos_sensors_poll(struct sensors_poll_device_t *dev,
 	int c, n;
 	int poll_rc, rc;
 
-//	ALOGD("%s(%p, %p, %d)", __func__, dev, data, count);
+//	LOGD("%s(%p, %p, %d)", __func__, dev, data, count);
 
 	if (dev == NULL)
 		return -EINVAL;
@@ -199,7 +199,7 @@ int exynos_sensors_close(hw_device_t *device)
 	struct exynos_sensors_device *exynos_sensors_device;
 	int i;
 
-	ALOGD("%s(%p)", __func__, device);
+	LOGD("%s(%p)", __func__, device);
 
 	if (device == NULL)
 		return -EINVAL;
@@ -227,7 +227,7 @@ int exynos_sensors_open(const struct hw_module_t* module, const char *id,
 	struct exynos_sensors_device *exynos_sensors_device;
 	int p, i;
 
-	ALOGD("%s(%p, %s, %p)", __func__, module, id, device);
+	LOGD("%s(%p, %s, %p)", __func__, module, id, device);
 
 	if (module == NULL || device == NULL)
 		return -EINVAL;
@@ -269,7 +269,7 @@ int exynos_sensors_open(const struct hw_module_t* module, const char *id,
 int exynos_sensors_get_sensors_list(struct sensors_module_t* module,
 	const struct sensor_t **sensors_p)
 {
-	ALOGD("%s(%p, %p)", __func__, module, sensors_p);
+	LOGD("%s(%p, %p)", __func__, module, sensors_p);
 
 	if (sensors_p == NULL)
 		return -EINVAL;
