@@ -82,9 +82,8 @@ PRODUCT_PACKAGES += \
 
 # Misc other modules
 PRODUCT_PACKAGES += \
-	lights.$(TARGET_BOOTLOADER_BOARD_NAME) \
-	sensors.$(TARGET_BOOTLOADER_BOARD_NAME)
-
+	lights.smdk4x12 \
+	sensors.smdk4x12
 # Samsung Specific tools
 PRODUCT_PACKAGES += \
 	SamsungServiceMode
