@@ -1,6 +1,6 @@
 # still In development
 
-hey Future me... **quarter Progress but not enough**
+hey Future me... **half Progress but not enough**
 # thank Them!
 ## 1. android_device:
 ### [c1-common](https://github.com/CyanogenMod/android_device_samsung_c1-common) & [galaxys2](https://github.com/CyanogenMod/android_device_samsung_galaxys2)
