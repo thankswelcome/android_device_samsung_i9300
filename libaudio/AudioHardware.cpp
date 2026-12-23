@@ -1188,11 +1188,7 @@ status_t AudioHardware::AudioStreamOutALSA::open_l()
     if (mHardware->mode() != AudioSystem::MODE_IN_CALL) {
         const char *route = mHardware->getOutputRouteFromDevice(mDevices);
         LOGV("write() wakeup setting route %s", route);
-        if (mRouteCtl) {
-            TRACE_DRIVER_IN(DRV_MIXER_SEL)
-            mixer_ctl_select(mRouteCtl, route);
-            TRACE_DRIVER_OUT
-        }
+            mixer_route(mMixer);
     }
     return NO_ERROR;
 }
