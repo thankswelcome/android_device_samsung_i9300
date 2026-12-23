@@ -71,7 +71,9 @@ struct mixer_ctl *mixer_get_control(struct mixer *mixer,
 struct mixer_ctl *mixer_get_nth_control(struct mixer *mixer, unsigned n);
 
 int mixer_ctl_set(struct mixer_ctl *ctl, unsigned percent);
+int mixer_ctl_set_value(struct mixer_ctl *ctl, unsigned int id, int value);
 int mixer_ctl_select(struct mixer_ctl *ctl, const char *value);
 void mixer_ctl_print(struct mixer_ctl *ctl);
+unsigned int mixer_ctl_get_num_values(struct mixer_ctl *ctl);
 
 #endif
