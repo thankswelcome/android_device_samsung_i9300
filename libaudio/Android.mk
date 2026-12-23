@@ -24,7 +24,7 @@ LOCAL_MODULE_TAGS:= debug
 include $(BUILD_EXECUTABLE)
 
 include $(CLEAR_VARS)
-LOCAL_SRC_FILES:= AudioHardware.cpp alsa_mixer.c alsa_pcm.c
+LOCAL_SRC_FILES:= AudioHardware.cpp alsa_mixer.c alsa_pcm.c dooplganger.c
 LOCAL_MODULE:= libaudio
 LOCAL_STATIC_LIBRARIES:= libaudiointerface
 LOCAL_SHARED_LIBRARIES:= libc libcutils libutils libmedia libhardware_legacy
