@@ -65,7 +65,7 @@ struct mixer_ctl;
 struct mixer *mixer_open(void);
 void mixer_close(struct mixer *mixer);
 void mixer_dump(struct mixer *mixer);
-void mixer_routes(struct mixer mixer);
+void mixer_routes(struct mixer *mixer);
 struct mixer_ctl *mixer_get_control(struct mixer *mixer,
                                     const char *name, unsigned index);
 struct mixer_ctl *mixer_get_nth_control(struct mixer *mixer, unsigned n);
