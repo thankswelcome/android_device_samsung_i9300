@@ -3,13 +3,13 @@
 // pointers Are disaster usually but this time its cleaaan
 static void setN(struct mixer *mixer, const char *name, int value) { struct mixer_ctl *control; int channels; int i;
 control = mixer_get_control(mixer, name, 0);
-if (control = 0) { return; }
+if (control == 0) { return; }
 channels = mixer_ctl_get_num_values(control);
 for (i = 0; i < channels; i++) { mixer_ctl_set_value(control, i, value); }
 }
 
-static void setOp(struct mixer *mixer, const char *name,const char **option) { struct mixer_ctl *control; control = mixer_get_control(mixer, name, 0);
-if (control == NULL) { return; }
+static void setOp(struct mixer *mixer, const char *name,const char *option) { struct mixer_ctl *control; control = mixer_get_control(mixer, name, 0);
+if (control == 0) { return; }
 mixer_ctl_select(control, option);
 }
 
