@@ -1,5 +1,4 @@
 # development Paused
-
 hello... **half Progress but not enough**
 
 # pre-things!!
@@ -7,11 +6,15 @@ hello... **half Progress but not enough**
 2. for Now gpu and wifi isn't added yet... if You would like to contribute I will appreciate it!
 
 # thank Them!
-## android_device:
+android_device:
 | [c1-common](https://github.com/CyanogenMod/android_device_samsung_c1-common) & [galaxys2](https://github.com/CyanogenMod/android_device_samsung_galaxys2)
+
 | [i9300](https://github.com/CyanogenMod/android_device_samsung_i9300)
+
 | [galaxy5](https://github.com/LineageOS/android_device_samsung_galaxy5)
+
 | [s5670](https://github.com/tjstyle/android_device_samsung_s5670)
 
-## android_hardware:
-[samsung](https://github.com/LineageOS/android_hardware_samsung)
+
+android_hardware:
+| [samsung](https://github.com/LineageOS/android_hardware_samsung)
