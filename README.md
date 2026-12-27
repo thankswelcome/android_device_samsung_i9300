@@ -4,8 +4,8 @@ hello... **half Progress but not enough**
 
 # pre-things!!
 1. tutorial Good: https://xdaforums.com/t/compile-your-own-version-of-cm7-possibly-9-and-10-too-the-easy-way.1974420
-2. this Tree doesn't have `kernel` so you need to compile ics kernel (use [Mine](https://github.com/thankswelcome/android_kernel_samsung_smdk4412) or something else) and copy the compiled `zImage` as `kernel` to this root
-3. copy The `cyanogen_i9300.mk` to cm7 `vendor/cyanogen/products/` (lazy Sorry about that)
+2. `kernel` Is `zImage` compiled of [mine Repo](https://github.com/thankswelcome/android_kernel_samsung_smdk4412)
+3. copy The `cyanogen_i9300.mk` to cm7 `vendor/cyanogen/products/` but There's other way to work that I can't do
 
 # thank Them!
 android_device:
