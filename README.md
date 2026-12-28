@@ -2,6 +2,7 @@
 hello... **half Progress but not enough**
 * for Now gpu is being tested: [umpire](https://github.com/thankswelcome/android_device_samsung_i9300/tree/gingerbread/umpire) (crappy Name sorry)
 * wifi isn't added yet...
+
 **if You would like to contribute I will appreciate it!**
 
 # pre-things!!
