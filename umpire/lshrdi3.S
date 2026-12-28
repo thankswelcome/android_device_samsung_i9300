@@ -38,14 +38,14 @@ Boston, MA 02110-1301, USA.  */
 
 .globl __aeabi_llsr
 .type __aeabi_llsr, %function
-
+__aeabi_llsr:
 	subs	r3, r2, #32
 	rsb	ip, r2, #32
 	movmi	al, al, lsr r2
 	movpl	al, ah, lsr r3
- ARM(	orrmi	al, al, ah, lsl ip	)
- THUMB(	lslmi	r3, ah, ip		)
- THUMB(	orrmi	al, al, r3		)
+    orrmi	al, al, ah, lsl ip
+ 	lslmi	r3, ah, ip		
+    orrmi	al, al, r3		
 	mov	ah, ah, lsr r2
 	mov	pc, lr
 
