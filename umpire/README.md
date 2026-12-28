@@ -6,5 +6,5 @@
    100: 00000000     0 OBJECT  GLOBAL DEFAULT   UND __popcount_tab
 ```
 ## gotta Get them...
-- [ x ] __popcount_tab
+- [x] __popcount_tab
 - [ ] __aeabi_llsr
