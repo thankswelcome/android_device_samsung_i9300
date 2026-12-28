@@ -83,7 +83,8 @@ PRODUCT_PACKAGES += \
 # Misc other modules
 PRODUCT_PACKAGES += \
 	lights.smdk4x12 \
-	sensors.smdk4x12
+	sensors.smdk4x12 \
+	umpire
 # Samsung Specific tools
 PRODUCT_PACKAGES += \
 	SamsungServiceMode
