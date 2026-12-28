@@ -1,5 +1,5 @@
 # libUMP Is trash
-## this Following command was run in termux
+* this Following command was run in termux
 ```ini
 ~/storage/downloads $ readelf --dyn-syms libUMP.so | grep UND
     86: 00000000     0 FUNC    GLOBAL DEFAULT   UND __aeabi_llsr
