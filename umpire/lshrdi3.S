@@ -26,7 +26,7 @@ the Free Software Foundation, 51 Franklin Street, Fifth Floor,
 Boston, MA 02110-1301, USA.  */
 
 
-#include <linux/linkage.h>
+
 
 #ifdef __ARMEB__
 #define al r1
@@ -36,7 +36,8 @@ Boston, MA 02110-1301, USA.  */
 #define ah r1
 #endif
 
-ENTRY(__aeabi_llsr)
+.globla __aeabi_llsr
+.type __aeabi_llsr, %function
 
 	subs	r3, r2, #32
 	rsb	ip, r2, #32
@@ -49,4 +50,3 @@ ENTRY(__aeabi_llsr)
 	mov	pc, lr
 
 
-ENDPROC(__aeabi_llsr)
