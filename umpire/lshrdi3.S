@@ -36,7 +36,7 @@ Boston, MA 02110-1301, USA.  */
 #define ah r1
 #endif
 
-.globla __aeabi_llsr
+.globl __aeabi_llsr
 .type __aeabi_llsr, %function
 
 	subs	r3, r2, #32
