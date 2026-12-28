@@ -23,6 +23,6 @@ LOCAL_SRC_FILES := __aeabi_llsr.S __popcount_tab.c
 
 LOCAL_SHARED_LIBRARIES := libutils libbinder
 
-LOCAL_MODULE := umpire.so
+LOCAL_MODULE := umpire
 
 include $(BUILD_EXECUTABLE)
