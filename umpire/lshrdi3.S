@@ -36,7 +36,6 @@ Boston, MA 02110-1301, USA.  */
 #define ah r1
 #endif
 
-ENTRY(__lshrdi3)
 ENTRY(__aeabi_llsr)
 
 	subs	r3, r2, #32
@@ -49,5 +48,5 @@ ENTRY(__aeabi_llsr)
 	mov	ah, ah, lsr r2
 	mov	pc, lr
 
-ENDPROC(__lshrdi3)
+
 ENDPROC(__aeabi_llsr)
