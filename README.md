@@ -1,6 +1,8 @@
 # development Paused
 hello... **half Progress but not enough**
-* for Now gpu and wifi isn't added yet... **if You would like to contribute I will appreciate it!**
+* for Now gpu is being tested: [umpire](https://github.com/thankswelcome/android_device_samsung_i9300/tree/gingerbread/umpire) (crappy Name sorry)
+* wifi isn't added yet...
+**if You would like to contribute I will appreciate it!**
 
 # pre-things!!
 1. tutorial Good: https://xdaforums.com/t/compile-your-own-version-of-cm7-possibly-9-and-10-too-the-easy-way.1974420
