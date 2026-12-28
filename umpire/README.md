@@ -1,6 +1,7 @@
 # libUMP Is trash
 ## this Following command was run in termux
-``~/storage/downloads $ readelf --dyn-syms libUMP.so | grep UND
+```ini
+~/storage/downloads $ readelf --dyn-syms libUMP.so | grep UND
      0: 00000000     0 NOTYPE  LOCAL  DEFAULT   UND                    2: 00000000     0 FUNC    GLOBAL DEFAULT   UND puts
      3: 00000000     0 FUNC    GLOBAL DEFAULT   UND printf             4: 00000000     0 FUNC    GLOBAL DEFAULT   UND putchar
      5: 00000000     0 FUNC    GLOBAL DEFAULT   UND abort              6: 00000000     0 FUNC    GLOBAL DEFAULT   UND __aeabi_unwind_cpp_pr0                                                              47: 00000000     0 FUNC    GLOBAL DEFAULT   UND munmap
@@ -30,4 +31,4 @@
     81: 00000000     0 FUNC    GLOBAL DEFAULT   UND pthread_cond_init
     82: 00000000     0 FUNC    GLOBAL DEFAULT   UND __cxa_finalize
     86: 00000000     0 FUNC    GLOBAL DEFAULT   UND __aeabi_llsr
-   100: 00000000     0 OBJECT  GLOBAL DEFAULT   UND __popcount_tab``
+   100: 00000000     0 OBJECT  GLOBAL DEFAULT   UND __popcount_tab```
