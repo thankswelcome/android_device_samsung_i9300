@@ -40,6 +40,6 @@ $(call inherit-product, device/samsung/i9300/device_base.mk)
 # half of the device-specific product definition file takes care
 # of the aspects that require proprietary drivers that aren't
 # commonly available
-$(call inherit-product-if-exists, vendor/samsung/i9300/device-vendor.mk)
+$(call inherit-product-if-exists, vendor/samsung/i9300/i9300-vendor.mk)
 
-$(call inherit-product-if-exists, vendor/samsung/i9300/device-vendor-blobs.mk)
+$(call inherit-product-if-exists, vendor/samsung/i9300/i9300-vendor-blobs.mk)
