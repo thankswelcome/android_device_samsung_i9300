@@ -1,8 +1,8 @@
-# development Paused
-hello... **half** Progress
+# development Of honeycomb device tree???
+hello... **quarter** Progress
 * for Now gpu broken 
 * no Wifi
-
+* still Ongoing
 **if You would like to contribute I will appreciate it!**
 
 # pre-things!!
@@ -11,10 +11,11 @@ hello... **half** Progress
 ```ini
 git clone --depth=1 -b ics https://github.com/TheMuppets/proprietary_vendor_samsung vendor/samsung && patchelf --add-needed umpire.so vendor/samsung/proprietary/system/lib/libUMP
 ```
-3. **copy The `cyanogen_i9300.mk` to cm7 `vendor/cyanogen/products/`**
-4. `kernel` Is `zImage` compiled of [mine](https://github.com/thankswelcome/android_kernel_samsung_smdk4412)
+3. `kernel` Is `zImage` compiled of [mine](https://github.com/thankswelcome/android_kernel_samsung_smdk4412)
 
 # thank Them!
+# honeycomb Reconstruction
+* [froyocomb](https://github.com/froyocomb/android/tree/froyocomb)
 ## android_device:
 
 * [c1-common](https://github.com/CyanogenMod/android_device_samsung_c1-common) & [galaxys2](https://github.com/CyanogenMod/android_device_samsung_galaxys2)
