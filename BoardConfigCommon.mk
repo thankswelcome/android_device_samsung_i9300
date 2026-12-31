@@ -33,8 +33,8 @@ TARGET_BOOTLOADER_BOARD_NAME := smdk4x12
 
 TARGET_SEC_INTERNAL_STORAGE := false
 
-# Enable NEON feature
-TARGET_ARCH_VARIANT := armv7-a-neon
+# Enable !NEON feature
+TARGET_ARCH_VARIANT := armv7-a
 ARCH_ARM_HAVE_TLS_REGISTER := true
 
 USE_CAMERA_STUB := true
@@ -51,10 +51,6 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1610612736
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 1073741824
 BOARD_FLASH_BLOCK_SIZE := 4096
-
-# FPU compilation flags But wont thumb get tortured?
-TARGET_GLOBAL_CFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS += -mtune=cortex-a9 -mfpu=neon -mfloat-abi=softfp
 
 BOARD_HAS_NO_SELECT_BUTTON := true
 
