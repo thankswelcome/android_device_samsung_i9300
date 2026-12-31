@@ -7,9 +7,9 @@ hello... **quarter** Progress
 
 # pre-things!!
 1. tutorial Good: https://xdaforums.com/t/compile-your-own-version-of-cm7-possibly-9-and-10-too-the-easy-way.1974420
-2. **samsung Vendor blobs of ics needed and patchelf of libUMP required**
+2. **samsung Vendor blobs of ics needed and patchelf of libUMP required and banish importing of hwcomposer.smdk4x12.so from i9300-vendor-blobs.mk!!**
 ```ini
-git clone --depth=1 -b ics https://github.com/TheMuppets/proprietary_vendor_samsung vendor/samsung && patchelf --add-needed umpire.so vendor/samsung/proprietary/system/lib/libUMP
+git clone --depth=1 -b ics https://github.com/TheMuppets/proprietary_vendor_samsung vendor/samsung && patchelf --add-needed umpire.so vendor/samsung/i9300/proprietary/system/lib/libUMP && sed -i '80d' vendor/samsung/i9300/i9300-vendor-blobs.mk
 ```
 3. `kernel` Is `zImage` compiled of [mine](https://github.com/thankswelcome/android_kernel_samsung_smdk4412)
 
